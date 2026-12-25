@@ -1,0 +1,270 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: var(--theme-canvas);
+  --color-charcoal: var(--theme-surface);
+  --color-spider-red: var(--theme-accent);
+  --color-electric-blue: var(--theme-secondary);
+  --color-comic-white: #F5F5F5;
+
+  --font-display: "Big Shoulders Display", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --theme-canvas: #071426;
+  --theme-surface: #111318;
+  --theme-accent: #E62429;
+  --theme-accent-hover: #c81c21;
+  --theme-secondary: #1769AA;
+  --theme-secondary-bright: #5aa9e6;
+  --theme-web: rgba(245, 245, 245, 0.24);
+}
+
+:root[data-suit="stealth"] {
+  --theme-canvas: #050608;
+  --theme-surface: #12141a;
+  --theme-accent: #ff2a3c;
+  --theme-accent-hover: #d81b2c;
+  --theme-secondary: #4a5568;
+  --theme-secondary-bright: #a0aec0;
+  --theme-web: rgba(226, 232, 240, 0.28);
+}
+
+@layer base {
+  html {
+    background-color: var(--theme-canvas);
+    color: #F5F5F5;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--theme-canvas);
+    color: #F5F5F5;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--theme-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Graphic-novel halftone Ben-Day dot textures */
+.halftone-dark {
+  background-image: radial-gradient(rgba(23, 105, 170, 0.22) 1.25px, transparent 1.25px);
+  background-size: 14px 14px;
+}
+
+:root[data-suit="stealth"] .halftone-dark {
+  background-image: radial-gradient(rgba(160, 174, 192, 0.16) 1.25px, transparent 1.25px);
+}
+
+.halftone-red {
+  background-image: radial-gradient(rgba(230, 36, 41, 0.24) 1.25px, transparent 1.25px);
+  background-size: 12px 12px;
+}
+
+.halftone-paper {
+  background-image: radial-gradient(rgba(7, 20, 38, 0.085) 1.2px, transparent 1.2px);
+  background-size: 10px 10px;
+}
+
+/* Comic action speed lines */
+.action-lines-radial {
+  background-image: repeating-conic-gradient(
+    from 0deg,
+    transparent 0deg 6deg,
+    rgba(245, 245, 245, 0.035) 6deg 7.5deg,
+    transparent 7.5deg 14deg
+  );
+}
+
+/* Comic-book hard offset shadows */
+.comic-shadow-red {
+  box-shadow: 6px 6px 0px var(--theme-accent);
+}
+
+.comic-shadow-blue {
+  box-shadow: 6px 6px 0px var(--theme-secondary);
+}
+
+.comic-shadow-ink {
+  box-shadow: 6px 6px 0px #071426;
+}
+
+/* Comic sound-effect typography */
+.comic-sfx {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-shadow: 3px 3px 0px #071426, 5px 5px 0px var(--theme-accent);
+}
+
+.comic-sfx-blue {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-shadow: 3px 3px 0px #071426, 5px 5px 0px var(--theme-secondary);
+}
+
+/* Native dialog styling */
+dialog.comic-dialog::backdrop {
+  background: rgba(5, 10, 20, 0.88);
+  backdrop-filter: blur(4px);
+}
+
+/* Moving city skyline subtle drift */
+@keyframes skyline-drift {
+  0%, 100% {
+    transform: translate3d(-1.8%, 0, 0) scale(1.06);
+  }
+  50% {
+    transform: translate3d(1.8%, 0, 0) scale(1.06);
+  }
+}
+
+.animate-skyline-drift {
+  animation: skyline-drift 26s ease-in-out infinite;
+}
+
+/* Hanging web-pendulum swing for the hero comic showcase */
+@keyframes web-swing {
+  0%, 100% {
+    transform: rotate(-2.4deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(2.4deg) translateY(6px);
+  }
+}
+
+.animate-web-swing {
+  transform-origin: top center;
+  animation: web-swing 5.2s ease-in-out infinite;
+}
+
+/* Crawling spider along vertical web thread */
+@keyframes spider-crawl {
+  0% {
+    transform: translateY(0px);
+  }
+  38% {
+    transform: translateY(155px);
+  }
+  52% {
+    transform: translateY(155px);
+  }
+  88% {
+    transform: translateY(12px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.animate-spider-crawl {
+  animation: spider-crawl 11s ease-in-out infinite;
+}
+
+@keyframes spider-leg-wiggle {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+.animate-spider-legs {
+  transform-origin: center;
+  animation: spider-leg-wiggle 0.55s ease-in-out infinite alternate;
+}
+
+/* Floating comic dust/spark particles */
+@keyframes ember-float {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.9);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(18px, -110px, 0) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.animate-ember-float {
+  animation: ember-float var(--dur, 7s) linear var(--delay, 0s) infinite;
+}
+
+/* Subtle horizontal marquee divider */
+@keyframes comic-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-comic-marquee {
+  animation: comic-marquee 28s linear infinite;
+}
+
+/* Spider-Sense cinematic atmospheric pulse */
+@keyframes spidersense-pulse {
+  0%, 100% {
+    opacity: 0.48;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.animate-spidersense-pulse {
+  animation: spidersense-pulse 2.2s ease-in-out infinite;
+}
+
+/* Highlight interactive elements while Spider-Sense mode is active */
+:root[data-spidersense="on"] main a,
+:root[data-spidersense="on"] main button:not([aria-disabled="true"]) {
+  box-shadow: 0 0 0 1px rgba(230, 36, 41, 0.55), 0 0 14px rgba(23, 105, 170, 0.42);
+}
+
+/* Reduced motion & FX-Off safety overrides */
+:root[data-fx="off"] .animate-skyline-drift,
+:root[data-fx="off"] .animate-web-swing,
+:root[data-fx="off"] .animate-spider-crawl,
+:root[data-fx="off"] .animate-spider-legs,
+:root[data-fx="off"] .animate-ember-float,
+:root[data-fx="off"] .animate-comic-marquee,
+:root[data-fx="off"] .animate-spidersense-pulse {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-skyline-drift,
+  .animate-web-swing,
+  .animate-spider-crawl,
+  .animate-spider-legs,
+  .animate-ember-float,
+  .animate-comic-marquee,
+  .animate-spidersense-pulse {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
